@@ -1,6 +1,6 @@
-# LukaSoft SkillSet
+# SkillSet
 
-A personal Claude Code plugin marketplace containing engineering skills for readable, maintainable, production-quality Angular and TypeScript code.
+A personal Claude Code and GitHub Copilot CLI plugin marketplace containing engineering skills for readable, maintainable, production-quality Angular and TypeScript code.
 
 The intended workflow is simple: **describe the problem in natural language and let Claude Code choose and apply the relevant engineering guidance.** You should not need to invoke skills manually for normal implementation tasks.
 
@@ -35,13 +35,13 @@ The repository is a Claude Code plugin marketplace. You do not need to download 
 3. Register this GitHub repository as a marketplace:
 
    ```bash
-   claude plugin marketplace add Marbulinek/skillSet
+   claude plugin marketplace add Marbulinek/skill-set
    ```
 
 4. Install the plugin for your user account so it is available in every project:
 
    ```bash
-   claude plugin install skillSet@lukasoft-skillset --scope user
+   claude plugin install skillSet@skill-set --scope user
    ```
 
 5. Start or restart Claude Code. If Claude Code is already running, run `/reload-plugins`.
@@ -78,6 +78,20 @@ Plugin-provided skills are managed by the plugin and appear as locked by the plu
 /skillSet:safe-refactoring
 ```
 
+## GitHub Copilot CLI
+
+Requires Git and Python 3 (`python3`), as above.
+
+```bash
+copilot plugin marketplace add Marbulinek/skill-set
+copilot plugin install skillSet@skill-set
+copilot plugin list
+```
+
+Both tools share the same `skills/` and `AGENTS.md`. Copilot uses its own manifest (`plugin.json`) and hook file (`hooks/copilot-hooks.json`). Copilot does not document the `skillSet:` namespace, so skills may appear there as `code-review`, `angular-developer`, and so on.
+
+Update with `copilot plugin update skillSet`; remove with `copilot plugin uninstall skillSet`.
+
 ## How to use it
 
 Open any Angular project in Claude Code and describe the task normally. For example:
@@ -104,24 +118,24 @@ Skill selection is model-driven: Claude sees skill descriptions and workflow ins
 Third-party marketplace auto-updates are off by default. To update manually, run:
 
 ```bash
-claude plugin marketplace update lukasoft-skillset
-claude plugin update skillSet@lukasoft-skillset
+claude plugin marketplace update skill-set
+claude plugin update skillSet@skill-set
 ```
 
-You can also open `/plugin`, select the **Marketplaces** tab, choose `lukasoft-skillset`, and enable auto-update.
+You can also open `/plugin`, select the **Marketplaces** tab, choose `skill-set`, and enable auto-update.
 
 ## Uninstall
 
 Uninstall the plugin:
 
 ```bash
-claude plugin uninstall skillSet@lukasoft-skillset --scope user
+claude plugin uninstall skillSet@skill-set --scope user
 ```
 
 Optionally remove the marketplace registration too:
 
 ```bash
-claude plugin marketplace remove lukasoft-skillset
+claude plugin marketplace remove skill-set
 ```
 
 ## Repository layout
@@ -134,8 +148,10 @@ plugins/
 └── skillSet/
     ├── .claude-plugin/
     │   └── plugin.json
+    ├── plugin.json              # GitHub Copilot manifest
     ├── hooks/
     │   ├── hooks.json
+    │   ├── copilot-hooks.json
     │   └── load-agents-instructions.py
     ├── skills/
     │   ├── angular-developer/SKILL.md

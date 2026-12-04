@@ -10,7 +10,7 @@ When the user asks for implementation, debugging, code changes, refactoring, or 
 2. For Angular/TypeScript work, load the plugin skills `skillSet:angular-developer` and `skillSet:code-simplicity` during implementation. Do not wait for the user to request them.
 3. Load `skillSet:safe-refactoring` when the task is primarily a behavior-preserving refactor, cleanup, extraction, renaming, or architectural restructuring.
 4. Load `skillSet:code-review` after implementation and before the final response. Review the actual diff and relevant surrounding code, not just your own summary.
-5. Do not load every skill for every task. Select only those relevant to the actual change. Load the relevant namespaced plugin skill using the Skill tool when it is available; do not ask the user to invoke it manually. If the skill is already active or unavailable, follow its documented guidance where possible without pretending it was loaded.
+5. Do not load every skill for every task. Select only those relevant to the actual change. Load the relevant namespaced plugin skill using the Skill tool when it is available (if your tool does not namespace plugin skills, use the name without the `skillSet:` prefix); do not ask the user to invoke it manually. If the skill is already active or unavailable, follow its documented guidance where possible without pretending it was loaded.
 
 Skills are guidance to apply, not commands to create unnecessary work. Existing project conventions and the user's explicit requirements take precedence over generic examples in a skill when they conflict.
 

@@ -1,17 +1,17 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "lukasoft-skillset",
-  "version": "1.0.1",
-  "description": "LukaSoft's personal engineering skills for readable, maintainable Angular and TypeScript production code.",
+  "name": "skill-set",
+  "version": "1.1.0",
+  "description": "Personal engineering skills for readable, maintainable Angular and TypeScript production code.",
   "owner": {
-    "name": "LukaSoft"
+    "name": "skillSet"
   },
   "plugins": [
     {
       "name": "skillSet",
       "source": "./plugins/skillSet",
       "description": "Angular engineering, code simplicity, code review and safe refactoring workflows.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "category": "development",
       "tags": ["angular", "typescript", "code-quality", "maintainability", "code-review"]
     }

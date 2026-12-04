@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "skillSet",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Personal Angular engineering skills focused on readable, maintainable, production-quality code.",
   "author": {
-    "name": "LukaSoft"
+    "name": "skillSet"
   },
-  "repository": "https://github.com/Marbulinek/skillSet",
+  "repository": "https://github.com/Marbulinek/skill-set",
   "keywords": [
     "angular",
     "typescript",
