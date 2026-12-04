@@ -1,0 +1,8 @@
+{
+  "name": "skillSet",
+  "version": "1.0.0",
+  "description": "Personal Angular engineering skills focused on readable, maintainable, production-quality code.",
+  "author": {
+    "name": "LukaSoft"
+  }
+}
