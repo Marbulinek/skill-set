@@ -95,7 +95,20 @@ Prefer code that is immediately understandable.
 
 A developer should be able to understand the main execution flow without navigating through numerous helper methods.
 
-## 7. Control Cognitive Complexity
+## 7. Method Formatting and Readability
+
+- Do not optimize code for the fewest possible lines.
+- Use meaningful blank lines to separate distinct logical steps inside methods.
+- Keep related statements together and separate unrelated operations visually.
+- Prefer readable multi-line conditions, arguments, and expressions over compressed one-liners when they improve scanning.
+- Avoid putting multiple independent logical operations on a single line.
+- Structure methods so their execution flow can be understood quickly.
+- Do not add blank lines mechanically between every statement. Formatting must reflect logical structure.
+- Preserve the project's formatter and lint conventions; do not introduce formatting that conflicts with them.
+
+The goal is to make code easy to scan, understand, and review — not merely compact.
+
+## 8. Control Cognitive Complexity
 
 Avoid unnecessarily increasing the mental effort required to understand the implementation.
 
@@ -112,7 +125,7 @@ Watch out for:
 
 Prefer a clear and linear implementation whenever possible.
 
-## 8. No Speculative Future-Proofing
+## 9. No Speculative Future-Proofing
 
 - Do not implement features that might be useful in the future unless requested.
 - Do not introduce extension points for hypothetical requirements.
@@ -122,7 +135,7 @@ Prefer a clear and linear implementation whenever possible.
 
 Solve today's problem cleanly. Do not build an unnecessary framework around it.
 
-## 9. Code Reviewability
+## 10. Code Reviewability
 
 The resulting diff should be easy to review.
 
@@ -140,7 +153,7 @@ A reviewer should be able to quickly answer:
 3. Does the implementation solve the requirement?
 4. Did the change introduce unnecessary complexity?
 
-## 10. Mandatory Final Self-Review
+## 11. Mandatory Final Self-Review
 
 Before finishing any implementation, review your own changes.
 
@@ -155,10 +168,11 @@ Ask yourself:
 7. Is the main execution flow easy to understand?
 8. Would another developer understand this diff quickly during code review?
 9. Did I increase the cognitive complexity of the codebase unnecessarily?
+10. Are methods formatted into clear logical steps rather than compressed into dense blocks?
 
 If the implementation can be simplified without sacrificing correctness, readability, or maintainability, simplify it before presenting the result.
 
-## 11. Important Decision Rule
+## 12. Important Decision Rule
 
 When choosing between two valid implementations, prefer the one that:
 
