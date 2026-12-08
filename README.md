@@ -1,181 +1,88 @@
 # SkillSet
 
-A personal Claude Code and GitHub Copilot plugin marketplace containing engineering skills for readable, maintainable, production-quality Angular and TypeScript code.
+A personal collection of engineering skills for **Claude Code and GitHub Copilot**, focused on writing clean, readable, maintainable, production-quality Angular and TypeScript code.
 
-The intended workflow is simple: **describe the problem in natural language and let Claude Code or GitHub Copilot choose and apply the relevant engineering guidance.** You should not need to invoke skills manually for normal implementation tasks.
+## What does it do?
 
-## Included plugin
+SkillSet helps AI coding agents produce better code by following consistent engineering standards.
 
-The marketplace contains one plugin: `skillSet`.
+It includes four skills:
 
 | Skill | Purpose |
 |---|---|
-| `angular-developer` | Angular and TypeScript implementation guidance, including architecture, Signals, RxJS, forms, templates, SCSS, testing and project conventions. |
-| `code-simplicity` | Readability, focused changes, pragmatic design and avoiding unnecessary abstractions or overengineering. |
-| `code-review` | Review of the final diff for correctness, requirement compliance, regressions and maintainability. |
-| `safe-refactoring` | A behavior-preserving workflow for refactoring, cleanup, extraction, renaming and structural changes. |
+| `angular-developer` | Angular architecture, Signals, RxJS, forms, testing and coding conventions. |
+| `code-simplicity` | Readability, simple implementations and avoiding unnecessary complexity. |
+| `code-review` | Reviewing changes for bugs, regressions and maintainability. |
+| `safe-refactoring` | Refactoring code while preserving existing behavior. |
 
-## Requirements
+The skills are automatically available to the agent. You describe what you want to implement, and the agent uses the relevant engineering guidance.
 
-- Claude Code with plugin and marketplace support.
-- GitHub Copilot in a supported IDE, the Copilot app, or Copilot CLI for Copilot integration.
-- Git installed and able to access the GitHub repository.
-- Python 3 for the plugin's `SessionStart` hook, which loads the bundled `AGENTS.md` instructions.
+---
 
-## Install from GitHub (WSL/Linux)
+## Claude Code
 
-The repository is a Claude Code plugin marketplace. You do not need to download the ZIP, clone the repository manually, or run an installation script.
-
-1. Open your WSL/Linux terminal.
-2. Make sure Claude Code is installed and available:
-
-   ```bash
-   claude --version
-   ```
-
-3. Register this GitHub repository as a marketplace:
-
-   ```bash
-   claude plugin marketplace add Marbulinek/skill-set
-   ```
-
-4. Install the plugin for your user account so it is available in every project:
-
-   ```bash
-   claude plugin install skillSet@skill-set --scope user
-   ```
-
-5. Start or restart Claude Code. If Claude Code is already running, run `/reload-plugins`.
-
-The plugin is installed and managed by Claude Code. Marketplace-installed plugins are stored in Claude Code's plugin directories, not in `~/.claude/skills/`.
-
-## Verify the installation
-
-In your WSL/Linux shell:
+### Install
 
 ```bash
-claude plugin list
-claude plugin details skillSet
+claude plugin marketplace add Marbulinek/skill-set
+claude plugin install skillSet@skill-set --scope user
 ```
 
-Inside Claude Code:
+Restart Claude Code or run `/reload-plugins`.
 
-1. Run `/plugin` and open the **Installed** tab. Confirm that `skillSet` is enabled at user scope.
-2. Run `/skills` and confirm that these namespaced skills are available:
-
-   ```text
-   skillSet:angular-developer
-   skillSet:code-simplicity
-   skillSet:code-review
-   skillSet:safe-refactoring
-   ```
-
-Plugin-provided skills are managed by the plugin and appear as locked by the plugin. They can also be invoked manually when needed:
-
-```text
-/skillSet:angular-developer
-/skillSet:code-simplicity
-/skillSet:code-review
-/skillSet:safe-refactoring
-```
-
-## GitHub Copilot
-
-### Copilot in an IDE, the Copilot app, or cloud agent
-
-Skills live only in `skills/`, which Copilot does not scan as a project skill folder. When working in this repository, `.github/copilot-instructions.md` points Copilot to the matching `SKILL.md`. To use the skills elsewhere, install the plugin.
-
-### Copilot CLI plugin
-
-The plugin installation is also available for Copilot CLI. It requires Git and Python 3 (`python3`), as above.
-
-```bash
-copilot plugin marketplace add Marbulinek/skill-set
-copilot plugin install skillSet@skill-set
-copilot plugin list
-```
-
-Copilot CLI uses its own manifest (`plugin.json`) and hook file (`hooks/copilot-hooks.json`). Each skill exists once, in `skills/`; edit it there. Copilot does not document the `skillSet:` namespace, so plugin-provided skills may appear as `code-review`, `angular-developer`, and so on.
-
-Update with `copilot plugin update skillSet`; remove with `copilot plugin uninstall skillSet`.
-
-## How to use it
-
-Open an Angular project in Claude Code or GitHub Copilot and describe the task normally. For example:
-
-```text
-Add the ability to deactivate a user. Ask for confirmation, call the existing API, and update the users list after a successful response.
-```
-
-You do not need to mention `skillSet` or invoke any skill manually.
-
-At session start, the plugin's `SessionStart` hook injects the bundled `AGENTS.md` into Claude's or Copilot CLI's context. It instructs the agent to:
-
-1. Inspect the repository, framework versions, architecture and existing conventions.
-2. Apply `angular-developer` and `code-simplicity` to Angular/TypeScript implementation work.
-3. Apply `safe-refactoring` when the task is primarily a behavior-preserving refactor.
-4. Apply `code-review` to the actual final diff before reporting completion.
-5. Add or update focused tests and run relevant checks when practical.
-6. Report what changed and which checks were actually run.
-
-Skill selection is model-driven: Claude Code and Copilot see skill descriptions and workflow instructions, then load relevant skills. This is designed to make normal usage automatic, but it is not a hard guarantee that every skill will be loaded on every turn. The workflow does not replace project-specific instructions, tests, linting, CI or human review for high-risk changes.
-
-## Update
-
-Third-party marketplace auto-updates are off by default. To update manually, run:
+### Update
 
 ```bash
 claude plugin marketplace update skill-set
 claude plugin update skillSet@skill-set
 ```
 
-You can also open `/plugin`, select the **Marketplaces** tab, choose `skill-set`, and enable auto-update.
-
-## Uninstall
-
-Uninstall the plugin:
+### Uninstall
 
 ```bash
 claude plugin uninstall skillSet@skill-set --scope user
-```
-
-Optionally remove the marketplace registration too:
-
-```bash
 claude plugin marketplace remove skill-set
 ```
 
-## Repository layout
+---
 
-The repository root is the plugin. `skills/` is the single, tool-neutral home of every skill.
+## GitHub Copilot CLI
 
-```text
-skills/                          # edit skills here
-├── angular-developer/SKILL.md
-├── code-simplicity/SKILL.md
-├── code-review/SKILL.md
-└── safe-refactoring/SKILL.md
-.claude-plugin/
-├── marketplace.json
-└── plugin.json                  # Claude Code manifest
-.github/
-└── copilot-instructions.md
-hooks/
-├── hooks.json
-├── copilot-hooks.json
-└── load-agents-instructions.py
-plugin.json                      # GitHub Copilot CLI manifest
-AGENTS.md
-README.md
-```
-
-## Validate before publishing changes
-
-From the repository root, run:
+### Install
 
 ```bash
-claude plugin validate .
-claude plugin validate .claude-plugin/plugin.json
+copilot plugin marketplace add Marbulinek/skill-set
+copilot plugin install skillSet@skill-set
 ```
 
-Then test the marketplace installation on a machine or Claude Code profile where the plugin is not already installed.
+### Update
+
+```bash
+copilot plugin update skillSet
+```
+
+### Uninstall
+
+```bash
+copilot plugin uninstall skillSet
+```
+
+---
+
+## Remove an individual skill
+
+If you want to stop using a particular skill, you can remove its directory from the plugin's `skills/` folder.
+
+For example, to remove `safe-refactoring`, delete:
+
+```text
+skills/safe-refactoring/
+```
+
+The change applies to both Claude Code and GitHub Copilot because they share the same skill files.
+
+If you maintain a fork, commit and push the change to your repository, then update the plugin installation.
+
+---
+
+**Repository:** https://github.com/Marbulinek/skill-set
