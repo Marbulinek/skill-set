@@ -84,11 +84,8 @@ export class SessionsFacade {
 
   async getSessionsAsync(): Promise<void> {
     this.isLoading.set(true);
-
     try {
-      this.sessions.set(
-        await firstValueFrom(this.sessionsService.getSessions())
-      );
+      this.sessions.set(await firstValueFrom(this.sessionsService.getSessions()));
     } finally {
       this.isLoading.set(false);
     }
