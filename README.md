@@ -1,8 +1,8 @@
 # SkillSet
 
-A personal Claude Code and GitHub Copilot CLI plugin marketplace containing engineering skills for readable, maintainable, production-quality Angular and TypeScript code.
+A personal Claude Code and GitHub Copilot plugin marketplace containing engineering skills for readable, maintainable, production-quality Angular and TypeScript code.
 
-The intended workflow is simple: **describe the problem in natural language and let Claude Code choose and apply the relevant engineering guidance.** You should not need to invoke skills manually for normal implementation tasks.
+The intended workflow is simple: **describe the problem in natural language and let Claude Code or GitHub Copilot choose and apply the relevant engineering guidance.** You should not need to invoke skills manually for normal implementation tasks.
 
 ## Included plugin
 
@@ -18,6 +18,7 @@ The marketplace contains one plugin: `skillSet`.
 ## Requirements
 
 - Claude Code with plugin and marketplace support.
+- GitHub Copilot in a supported IDE, the Copilot app, or Copilot CLI for Copilot integration.
 - Git installed and able to access the GitHub repository.
 - Python 3 for the plugin's `SessionStart` hook, which loads the bundled `AGENTS.md` instructions.
 
@@ -78,9 +79,15 @@ Plugin-provided skills are managed by the plugin and appear as locked by the plu
 /skillSet:safe-refactoring
 ```
 
-## GitHub Copilot CLI
+## GitHub Copilot
 
-Requires Git and Python 3 (`python3`), as above.
+### Copilot in an IDE, the Copilot app, or cloud agent
+
+The repository includes project skills in `.github/skills/` and repository-wide guidance in `.github/copilot-instructions.md`. Copilot discovers these automatically when you open the repository in a supported client; no plugin installation is needed for these surfaces.
+
+### Copilot CLI plugin
+
+The plugin installation is also available for Copilot CLI. It requires Git and Python 3 (`python3`), as above.
 
 ```bash
 copilot plugin marketplace add Marbulinek/skill-set
@@ -88,13 +95,13 @@ copilot plugin install skillSet@skill-set
 copilot plugin list
 ```
 
-Both tools share the same `skills/` and `AGENTS.md`. Copilot uses its own manifest (`plugin.json`) and hook file (`hooks/copilot-hooks.json`). Copilot does not document the `skillSet:` namespace, so skills may appear there as `code-review`, `angular-developer`, and so on.
+Copilot CLI uses its own manifest (`plugin.json`) and hook file (`hooks/copilot-hooks.json`). Skills are mirrored at `.github/skills/` for repository-level Copilot discovery and `plugins/skillSet/skills/` for plugin installation; keep both copies in sync when changing a skill. Copilot does not document the `skillSet:` namespace, so plugin-provided skills may appear as `code-review`, `angular-developer`, and so on.
 
 Update with `copilot plugin update skillSet`; remove with `copilot plugin uninstall skillSet`.
 
 ## How to use it
 
-Open any Angular project in Claude Code and describe the task normally. For example:
+Open an Angular project in Claude Code or GitHub Copilot and describe the task normally. For example:
 
 ```text
 Add the ability to deactivate a user. Ask for confirmation, call the existing API, and update the users list after a successful response.
@@ -102,7 +109,7 @@ Add the ability to deactivate a user. Ask for confirmation, call the existing AP
 
 You do not need to mention `skillSet` or invoke any skill manually.
 
-At session start, the plugin's `SessionStart` hook injects the bundled `AGENTS.md` into Claude's context. It instructs Claude to:
+At session start, the plugin's `SessionStart` hook injects the bundled `AGENTS.md` into Claude's or Copilot CLI's context. It instructs the agent to:
 
 1. Inspect the repository, framework versions, architecture and existing conventions.
 2. Apply `angular-developer` and `code-simplicity` to Angular/TypeScript implementation work.
@@ -111,7 +118,7 @@ At session start, the plugin's `SessionStart` hook injects the bundled `AGENTS.m
 5. Add or update focused tests and run relevant checks when practical.
 6. Report what changed and which checks were actually run.
 
-Skill selection is model-driven: Claude sees skill descriptions and workflow instructions, then loads relevant skills. This is designed to make normal usage automatic, but it is not a hard guarantee that every skill will be loaded on every turn. The workflow does not replace project-specific instructions, tests, linting, CI or human review for high-risk changes.
+Skill selection is model-driven: Claude Code and Copilot see skill descriptions and workflow instructions, then load relevant skills. This is designed to make normal usage automatic, but it is not a hard guarantee that every skill will be loaded on every turn. The workflow does not replace project-specific instructions, tests, linting, CI or human review for high-risk changes.
 
 ## Update
 
@@ -144,11 +151,19 @@ claude plugin marketplace remove skill-set
 .claude-plugin/
 └── marketplace.json
 
+.github/
+├── copilot-instructions.md
+└── skills/
+    ├── angular-developer/
+    ├── code-simplicity/
+    ├── code-review/
+    └── safe-refactoring/
+
 plugins/
 └── skillSet/
     ├── .claude-plugin/
     │   └── plugin.json
-    ├── plugin.json              # GitHub Copilot manifest
+    ├── plugin.json              # GitHub Copilot CLI manifest
     ├── hooks/
     │   ├── hooks.json
     │   ├── copilot-hooks.json
