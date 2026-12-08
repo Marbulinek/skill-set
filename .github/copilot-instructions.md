@@ -1,6 +1,6 @@
 # GitHub Copilot Instructions
 
-Use the repository skills in `.github/skills/` when they apply:
+Use the repository skills in `skills/` (read the matching `skills/<name>/SKILL.md`) when they apply:
 
 - For Angular or TypeScript implementation work, use `angular-developer` and `code-simplicity`.
 - For behavior-preserving cleanup or restructuring, use `safe-refactoring`.

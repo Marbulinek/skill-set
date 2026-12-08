@@ -83,7 +83,7 @@ Plugin-provided skills are managed by the plugin and appear as locked by the plu
 
 ### Copilot in an IDE, the Copilot app, or cloud agent
 
-The repository includes project skills in `.github/skills/` and repository-wide guidance in `.github/copilot-instructions.md`. Copilot discovers these automatically when you open the repository in a supported client; no plugin installation is needed for these surfaces.
+Skills live only in `skills/`, which Copilot does not scan as a project skill folder. When working in this repository, `.github/copilot-instructions.md` points Copilot to the matching `SKILL.md`. To use the skills elsewhere, install the plugin.
 
 ### Copilot CLI plugin
 
@@ -95,7 +95,7 @@ copilot plugin install skillSet@skill-set
 copilot plugin list
 ```
 
-Copilot CLI uses its own manifest (`plugin.json`) and hook file (`hooks/copilot-hooks.json`). Skills are mirrored at `.github/skills/` for repository-level Copilot discovery and `plugins/skillSet/skills/` for plugin installation; keep both copies in sync when changing a skill. Copilot does not document the `skillSet:` namespace, so plugin-provided skills may appear as `code-review`, `angular-developer`, and so on.
+Copilot CLI uses its own manifest (`plugin.json`) and hook file (`hooks/copilot-hooks.json`). Each skill exists once, in `skills/`; edit it there. Copilot does not document the `skillSet:` namespace, so plugin-provided skills may appear as `code-review`, `angular-developer`, and so on.
 
 Update with `copilot plugin update skillSet`; remove with `copilot plugin uninstall skillSet`.
 
@@ -147,34 +147,25 @@ claude plugin marketplace remove skill-set
 
 ## Repository layout
 
+The repository root is the plugin. `skills/` is the single, tool-neutral home of every skill.
+
 ```text
+skills/                          # edit skills here
+├── angular-developer/SKILL.md
+├── code-simplicity/SKILL.md
+├── code-review/SKILL.md
+└── safe-refactoring/SKILL.md
 .claude-plugin/
-└── marketplace.json
-
+├── marketplace.json
+└── plugin.json                  # Claude Code manifest
 .github/
-├── copilot-instructions.md
-└── skills/
-    ├── angular-developer/
-    ├── code-simplicity/
-    ├── code-review/
-    └── safe-refactoring/
-
-plugins/
-└── skillSet/
-    ├── .claude-plugin/
-    │   └── plugin.json
-    ├── plugin.json              # GitHub Copilot CLI manifest
-    ├── hooks/
-    │   ├── hooks.json
-    │   ├── copilot-hooks.json
-    │   └── load-agents-instructions.py
-    ├── skills/
-    │   ├── angular-developer/SKILL.md
-    │   ├── code-simplicity/SKILL.md
-    │   ├── code-review/SKILL.md
-    │   └── safe-refactoring/SKILL.md
-    └── AGENTS.md
-
+└── copilot-instructions.md
+hooks/
+├── hooks.json
+├── copilot-hooks.json
+└── load-agents-instructions.py
+plugin.json                      # GitHub Copilot CLI manifest
+AGENTS.md
 README.md
 ```
 
@@ -184,7 +175,7 @@ From the repository root, run:
 
 ```bash
 claude plugin validate .
-claude plugin validate ./plugins/skillSet
+claude plugin validate .claude-plugin/plugin.json
 ```
 
 Then test the marketplace installation on a machine or Claude Code profile where the plugin is not already installed.

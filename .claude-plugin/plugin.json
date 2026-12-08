@@ -1,6 +1,7 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "skillSet",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Personal Angular engineering skills focused on readable, maintainable, production-quality code.",
   "author": {
     "name": "skillSet"
@@ -12,7 +13,5 @@
     "code-quality",
     "maintainability",
     "code-review"
-  ],
-  "skills": "skills/",
-  "hooks": "hooks/copilot-hooks.json"
+  ]
 }
