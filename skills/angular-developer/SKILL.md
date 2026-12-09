@@ -39,6 +39,7 @@ Follow these rules when developing inside an existing Angular application. Prefe
   - Put supporting declarations in the appropriate existing project location: `models/` for models and types, `helpers/` for feature-specific helper functions, and the project's established `types/` or `utils/` locations where appropriate.
   - Reuse an existing declaration when possible. Do not create a new file or folder automatically for every small type; follow the existing feature structure and naming conventions.
   - Trivial types genuinely local to one non-component file may stay local.
+- **Callback Parameter Types:** Explicitly annotate callback parameters when their types are not immediately clear from a complex expression or property initializer, such as a chained access to injected configuration. For destructured parameters, put the type annotation after the complete binding pattern: `map(({ id }: { id: number }) => id)`. Do not write `({ id: number })` expecting a type annotation; that syntax renames the `id` property to a local variable named `number`. Prefer an existing named model/type (e.g. `({ id }: Locale) => id`) over an inline object type when one is available. Avoid redundant annotations when the callback parameter type is already obvious.
 - **Existing Project Priority:** Respect established architecture, file naming, and conventions. When a rule here conflicts with a working project convention, preserve the project convention unless asked to migrate. Do not upgrade dependencies or refactor unrelated code.
 
 ## 4. Architecture & Project Structure

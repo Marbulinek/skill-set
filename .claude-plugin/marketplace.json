@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "skill-set",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Personal engineering skills for readable, maintainable Angular and TypeScript production code.",
   "owner": {
     "name": "skillSet"
@@ -11,7 +11,7 @@
       "name": "skillSet",
       "source": "./",
       "description": "Angular engineering, code simplicity, code review and safe refactoring workflows.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "development",
       "tags": ["angular", "typescript", "code-quality", "maintainability", "code-review"]
     }
