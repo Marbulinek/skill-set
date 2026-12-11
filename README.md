@@ -1,23 +1,33 @@
-# SkillSet
+# SkillSet / TicketFlow
 
-A personal collection of engineering skills for **Claude Code and GitHub Copilot**, focused on writing clean, readable, maintainable, production-quality Angular and TypeScript code.
+A personal engineering workflow for **Claude Code and GitHub Copilot**, combining a ticket lifecycle with focused engineering skills.
 
-## What does it do?
+## TicketFlow
 
-SkillSet helps AI coding agents produce better code by following consistent engineering standards.
+TicketFlow changes the default workflow from "read a request and start coding" to a deliberate sequence:
 
-It includes four skills:
+1. **Understand** – inspect the codebase, clarify expected behavior, scope, and acceptance criteria.
+2. **Test specification** – define observable Given / When / Then scenarios before implementation.
+3. **Technical specification** – identify affected areas and the smallest suitable approach.
+4. **Tests first** – implement focused tests and, where practical, confirm they fail for the expected reason.
+5. **Implementation** – make the smallest correct change using relevant engineering skills.
+6. **Validation** – run focused tests and applicable broader checks.
+7. **Review** – independently review the final diff and fix actionable findings.
+8. **Close** – report changes, evidence, test results, and limitations.
+
+The workflow is proportional: a trivial fix gets lightweight analysis, not a pile of documents. Persistent ticket artifacts are created only when they add value.
+
+## Included skills
 
 | Skill | Purpose |
 |---|---|
-| `angular-developer` | Angular architecture, Signals, RxJS, forms, testing and coding conventions. |
-| `code-simplicity` | Readability, simple implementations and avoiding unnecessary complexity. |
-| `code-review` | Reviewing changes for bugs, regressions and maintainability. |
-| `safe-refactoring` | Refactoring code while preserving existing behavior. |
+| `ticketflow` | Orchestrates the ticket lifecycle, test-first workflow, specifications, quality gates, and completion report. |
+| `angular-developer` | Angular architecture, Signals, RxJS, forms, testing, and coding conventions. |
+| `code-simplicity` | Readability, focused diffs, and avoiding unnecessary complexity. |
+| `code-review` | Reviews correctness, regressions, maintainability, and requirement compliance. |
+| `safe-refactoring` | Plans behavior-preserving refactors and protects existing behavior. |
 
-The skills are automatically available to the agent. You describe what you want to implement, and the agent uses the relevant engineering guidance.
-
----
+TicketFlow coordinates the process; the existing engineering skills remain the source of technology-specific implementation guidance.
 
 ## Claude Code
 
@@ -44,8 +54,6 @@ claude plugin uninstall skillSet@skill-set --scope user
 claude plugin marketplace remove skill-set
 ```
 
----
-
 ## GitHub Copilot CLI
 
 ### Install
@@ -67,22 +75,16 @@ copilot plugin update skillSet
 copilot plugin uninstall skillSet
 ```
 
----
+## Ticket artifacts
 
-## Remove an individual skill
+For tickets where persistent documentation is useful, TicketFlow provides templates under `skills/ticketflow/references/`. The suggested project location is `docs/tickets/<ticket-id>/`, unless the project already has an established convention.
 
-If you want to stop using a particular skill, you can remove its directory from the plugin's `skills/` folder.
+Templates:
+- `ticket-brief-template.md`
+- `test-specification-template.md`
+- `technical-specification-template.md`
+- `validation-template.md`
 
-For example, to remove `safe-refactoring`, delete:
-
-```text
-skills/safe-refactoring/
-```
-
-The change applies to both Claude Code and GitHub Copilot because they share the same skill files.
-
-If you maintain a fork, commit and push the change to your repository, then update the plugin installation.
-
----
+Do not create all artifacts for every task. Keep documentation proportional to complexity.
 
 **Repository:** https://github.com/Marbulinek/skill-set
