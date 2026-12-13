@@ -1,6 +1,6 @@
 # GitHub Copilot Instructions
 
-Use **TicketFlow** for engineering tickets. Read and follow `skills/ticketflow/SKILL.md` as the workflow orchestrator.
+Use **TicketFlow** for engineering tickets. Read and follow `skills/ticketflow/SKILL.md` as the single source of truth for lifecycle order, approval checkpoints, and resuming work. Specialist skills provide technical conventions only; they must not introduce a competing workflow.
 
 For each ticket, adapt this lifecycle to its complexity:
 
@@ -13,7 +13,7 @@ For each ticket, adapt this lifecycle to its complexity:
 7. Review the final diff independently.
 8. Report changes, actual checks, findings, and limitations.
 
-Keep specifications and artifacts proportional. Do not create paperwork for trivial changes, but do not skip test design. Use templates under `skills/ticketflow/references/` when persistent ticket documentation adds value.
+Use Review checkpoints by default: surface meaningful specification and design decisions without asking for approval at every routine step. Respect explicit Autonomous or Manual instructions from the user. Keep specifications and artifacts proportional. Do not create paperwork for trivial changes, but do not skip test design. Use templates under `skills/ticketflow/references/` when persistent ticket documentation adds value.
 
 Load the relevant skill files when they apply:
 - `skills/angular-developer/SKILL.md` for Angular/TypeScript implementation.

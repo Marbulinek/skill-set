@@ -6,7 +6,7 @@ These instructions apply across coding projects. The user's normal interaction i
 
 For implementation, debugging, feature, bug-fix, and refactoring requests, use `skillSet:ticketflow` as the workflow orchestrator.
 
-Follow this lifecycle, adapting the amount of ceremony to the ticket:
+Follow the lifecycle defined in `skills/ticketflow/SKILL.md`, adapting the amount of ceremony to the ticket. TicketFlow is the single source of truth for phase order and approval behavior; this file only ensures the workflow is selected automatically:
 
 1. **Understand:** inspect the repository, relevant implementation, callers, tests, project instructions, versions, and scripts. Establish expected behavior, scope, constraints, and acceptance criteria. Ask only when an ambiguity blocks safe progress.
 2. **Test specification:** define observable Given / When / Then scenarios, appropriate test levels, boundaries, and regression cases before production implementation.
@@ -29,6 +29,8 @@ If new evidence invalidates a specification, update it before continuing. Do not
 - Load `skillSet:code-review` after implementation and before the final response.
 - Do not load every skill for every task. Select only those relevant to the actual change.
 - Load the namespaced plugin skill using the Skill tool when available. If plugin skills cannot be loaded in the current tool, follow the repository guidance where possible without pretending the skill was loaded.
+
+Specialist skills must not define a competing lifecycle or reorder TicketFlow phases. They provide technical/domain rules that apply inside the relevant TicketFlow phase.
 
 Skills are guidance to apply, not commands to create unnecessary work. Existing project conventions and the user's explicit requirements take precedence over generic examples in a skill when they conflict.
 

@@ -7,7 +7,7 @@ description: "Orchestrates ticket-based software development from understanding 
 
 Run a deliberate, evidence-based workflow for each engineering ticket. The goal is not more ceremony or documentation: it is to understand the requested behavior, define how correctness will be proven, then make the smallest correct change.
 
-TicketFlow is the workflow orchestrator. Technology-specific skills remain the source of implementation conventions. Load only the relevant skills for the current ticket.
+TicketFlow is the single source of truth for the engineering lifecycle across all languages, frameworks, and ticket types. No specialist skill, including Angular Developer, may define a competing or alternative lifecycle. Specialist skills define only their technical/domain conventions and are loaded by TicketFlow when relevant.
 
 ## Operating principles
 
@@ -20,6 +20,16 @@ TicketFlow is the workflow orchestrator. Technology-specific skills remain the s
 - Ask for approval only at meaningful decision points or when the user explicitly wants a review-before-implementation workflow. Do not turn every phase into a permission prompt.
 - If new evidence invalidates an earlier decision, update the relevant specification and explain why before proceeding.
 - Never claim a check passed unless it was actually run.
+
+## Approval and execution modes
+
+Use **Review checkpoints** by default. This is a collaboration mode, not a requirement to ask permission after every phase.
+
+- **Autonomous:** proceed through all phases without waiting for approval, except when a blocking ambiguity, material scope expansion, destructive action, or user-level decision requires input.
+- **Review checkpoints (default):** share the test specification and technical approach at meaningful decision points. Continue without a separate confirmation for routine, low-risk decisions. Pause when behavior, scope, public contracts, data migration, or architecture choices materially affect the outcome.
+- **Manual:** pause for explicit user approval before moving from specification into implementation, and at any later material scope/design change.
+
+The user's explicit instruction overrides the default mode. If the user asks to implement directly or says not to pause, use that instruction unless a genuine blocker or safety concern remains. Never interpret a checkpoint as permission to expand scope.
 
 ## Ticket lifecycle
 
@@ -118,6 +128,29 @@ Provide a concise completion report:
 
 Update or create persistent ticket artifacts only when useful. Do not create a commit, push, or pull request unless the user asks.
 
+## Workflow state and resuming
+
+TicketFlow can be resumed from conversation context and the repository's current state. Before continuing an interrupted ticket:
+
+1. Inspect the current diff and relevant working-tree state; do not assume the previous agent completed its last action.
+2. Read the ticket artifacts, if present, and reconcile them with the actual code and test results.
+3. If a `state.yaml` exists, use it as a progress aid, not as proof that a phase was completed. Verify the evidence for the recorded status.
+4. Continue from the earliest incomplete or unverified phase. Do not repeat completed work unless verification shows it is stale or incorrect.
+5. Update the state after meaningful phase transitions. If work is interrupted, leave the state at the last verified phase and record the next action/blocker.
+
+State tracking is optional. Do not create a state file for trivial tasks or when conversation context is sufficient.
+
+### State model
+
+Use the template `references/ticket-state-template.yaml` when persistent tracking is useful. Allowed phase statuses are `pending`, `in_progress`, `completed`, `skipped`, and `blocked`.
+
+- `completed` requires concrete evidence (for example, an inspected spec, a test command/result, or a reviewed diff).
+- `skipped` requires a short reason explaining why the phase does not apply.
+- `blocked` requires the blocker and the information/action needed to proceed.
+- Only move forward when the current phase is completed or explicitly skipped. A blocked phase cannot be treated as completed.
+- If new evidence invalidates a completed phase, reopen it and any dependent phases.
+- `status` represents the current phase, not an overall percentage. Keep it aligned with the earliest phase that is not completed or skipped.
+
 ## Workflow adaptations
 
 - **Bug:** establish current vs expected behavior; add a regression test that fails before the fix when practical.
@@ -136,5 +169,6 @@ Suggested artifacts:
 - `test-specification.md`
 - `technical-specification.md`
 - `validation.md`
+- `state.yaml` (optional progress/resume tracking)
 
 The implementation itself and the final diff remain the source of truth for what actually changed.

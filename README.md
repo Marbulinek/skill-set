@@ -15,7 +15,9 @@ TicketFlow changes the default workflow from "read a request and start coding" t
 7. **Review** – independently review the final diff and fix actionable findings.
 8. **Close** – report changes, evidence, test results, and limitations.
 
-The workflow is proportional: a trivial fix gets lightweight analysis, not a pile of documents. Persistent ticket artifacts are created only when they add value.
+The workflow is proportional: a trivial fix gets lightweight analysis, not a pile of documents. Persistent ticket artifacts are created only when they add value. TicketFlow is the only lifecycle definition; specialist skills such as Angular Developer supply technical conventions and must not introduce their own phase order.
+
+The default collaboration mode is **Review checkpoints**: review meaningful specifications and decisions without prompting for approval after every routine step. Autonomous and Manual modes are also supported when requested. Optional `state.yaml` tracking records verified phase progress for tickets that need resumability.
 
 ## Included skills
 
