@@ -1,6 +1,6 @@
 # GitHub Copilot Instructions
 
-Use **TicketFlow** for engineering tickets. Read and follow `skills/ticketflow/SKILL.md` as the single source of truth for lifecycle order, approval checkpoints, and resuming work. Specialist skills provide technical conventions only; they must not introduce a competing workflow.
+Use **TicketFlow** for engineering tickets. Git is user-managed: never automatically stage, commit, amend, push, pull, merge, rebase, cherry-pick, stash, reset, switch branches, create/delete branches or tags, or create/update pull requests. Read-only Git inspection is allowed. Never add `Co-authored-by:` or other agent co-author attribution. Leave changes unstaged; only perform a specific Git operation when the user explicitly requests that exact exception in the current task. Read and follow `skills/ticketflow/SKILL.md` as the single source of truth for lifecycle order, approval checkpoints, and resuming work. Specialist skills provide technical conventions only; they must not introduce a competing workflow.
 
 For each ticket, adapt this lifecycle to its complexity:
 

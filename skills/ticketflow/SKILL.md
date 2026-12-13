@@ -9,6 +9,10 @@ Run a deliberate, evidence-based workflow for each engineering ticket. The goal 
 
 TicketFlow is the single source of truth for the engineering lifecycle across all languages, frameworks, and ticket types. No specialist skill, including Angular Developer, may define a competing or alternative lifecycle. Specialist skills define only their technical/domain conventions and are loaded by TicketFlow when relevant.
 
+## Git ownership and attribution
+
+Git is managed by the user, not by the agent. Never automatically stage/unstage files, commit or amend, push/pull, merge/rebase, cherry-pick, stash, reset, switch/checkout branches, create/delete branches or tags, or create/update/merge pull requests. Do not run commands or tools that mutate the Git index, refs, history, remotes, or branch state. Read-only inspection (`git status`, `git diff`, `git log`) is allowed. Never add a `Co-authored-by:` trailer or other agent co-author attribution, nor automatic commit trailers. Leave all changes unstaged for the user to manage. Only perform a specific Git operation if the user explicitly requests that exact operation as an exception in the current task; even then, never add agent co-author attribution.
+
 ## Operating principles
 
 - Treat the user's request, acceptance criteria, and approved decisions as the source of truth.
@@ -126,7 +130,7 @@ Provide a concise completion report:
 - Review findings or explicitly no actionable findings.
 - Known limitations, unverified areas, or follow-up work.
 
-Update or create persistent ticket artifacts only when useful. Do not create a commit, push, or pull request unless the user asks.
+Update or create persistent ticket artifacts only when useful. Leave Git operations to the user; report the final working-tree changes without staging or committing them.
 
 ## Workflow state and resuming
 

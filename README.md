@@ -15,6 +15,8 @@ TicketFlow changes the default workflow from "read a request and start coding" t
 7. **Review** – independently review the final diff and fix actionable findings.
 8. **Close** – report changes, evidence, test results, and limitations.
 
+**Git remains user-managed.** The agent never automatically stages or commits changes, pushes, changes branches/history, or creates pull requests. It must not add `Co-authored-by:` or other agent co-author attribution. Changes are left unstaged for the user to manage; a specific Git operation is performed only when explicitly requested as an exception.
+
 The workflow is proportional: a trivial fix gets lightweight analysis, not a pile of documents. Persistent ticket artifacts are created only when they add value. TicketFlow is the only lifecycle definition; specialist skills such as Angular Developer supply technical conventions and must not introduce their own phase order.
 
 The default collaboration mode is **Review checkpoints**: review meaningful specifications and decisions without prompting for approval after every routine step. Autonomous and Manual modes are also supported when requested. Optional `state.yaml` tracking records verified phase progress for tickets that need resumability.

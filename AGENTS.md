@@ -34,6 +34,16 @@ Specialist skills must not define a competing lifecycle or reorder TicketFlow ph
 
 Skills are guidance to apply, not commands to create unnecessary work. Existing project conventions and the user's explicit requirements take precedence over generic examples in a skill when they conflict.
 
+## Git ownership and attribution
+
+Git operations are owned by the user. The agent must not manage Git on the user's behalf.
+
+- Never automatically stage or unstage files, create commits, amend commits, push, pull, merge, rebase, cherry-pick, stash, reset, switch/checkout branches, create/delete branches or tags, or open/update/merge pull requests.
+- Do not run commands or tools that change the Git index, refs, commit history, remotes, or branch state. Read-only inspection such as `git status`, `git diff`, and `git log` is allowed.
+- Do not add a `Co-authored-by:` trailer or any other agent co-author attribution to commit messages. Do not add automatic commit trailers or attribution metadata.
+- After implementation and validation, leave the working tree changes for the user. Summarize changed files and checks; the user decides what to stage, commit, and push.
+- This is a standing default, not an invitation to ask after every task. Only perform a specific Git operation if the user explicitly requests that exact operation as an exception in the current task. Even then, never add agent co-author attribution.
+
 ## Requirement fidelity
 
 - Treat explicit requirements, approved specifications, and acceptance criteria as the source of truth.
@@ -41,7 +51,6 @@ Skills are guidance to apply, not commands to create unnecessary work. Existing 
 - Do not invent expected behavior when requirements are ambiguous.
 - Preserve unrelated behavior and avoid unrelated refactoring.
 - Never claim a test, build, lint, or review was performed unless it actually was.
-- Do not create commits, push, or open pull requests unless asked.
 
 ## Communication
 
