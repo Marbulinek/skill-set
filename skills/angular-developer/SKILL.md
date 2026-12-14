@@ -1,6 +1,6 @@
 ---
 name: angular-developer
-description: "ALWAYS load this skill before writing or editing Angular code. Defines Angular development workflow, personal architecture, coding style, Signals, API communication, error handling, mocking, and testing conventions for existing Angular projects."
+description: "ALWAYS load this skill before writing or editing Angular code. Defines Angular architecture, coding style, Signals, API communication, error handling, mocking, and testing conventions for existing Angular projects. TicketFlow owns the engineering lifecycle."
 paths:
   - "**/*.ts"
   - "**/*.html"
@@ -13,14 +13,16 @@ paths:
 
 Follow these rules when developing inside an existing Angular application. Prefer clarity and simplicity over cleverness, abstraction, and unnecessary architectural complexity.
 
-## 1. Core Workflow
+## 1. Relationship with TicketFlow
 
-1. **Understand** – Inspect relevant code, installed Angular version (`ng version` or `package.json`), dependencies, scripts, and existing architecture. Never assume the latest Angular APIs are available.
-2. **Plan** – Identify the smallest reasonable implementation.
-3. **Implement** – Follow existing project conventions and the rules below. If using Angular CLI scaffolding, inspect and adjust generated files to match project conventions.
-4. **Test** – Add or update unit tests (see `references/mocking-testing.md`).
-5. **Verify** – Run relevant lint, test, and build scripts (see `references/i18n-linting.md`). Report any checks that could not be executed.
-6. **Review** – Check for unnecessary abstractions, duplicated state, excessive private methods, and unrelated changes.
+TicketFlow is the single source of truth for the engineering lifecycle: understanding, specification, test design, technical approach, tests-first implementation, validation, review, and closure. This skill does not define a separate workflow or reorder those phases.
+
+Load this skill when a ticket involves Angular or TypeScript implementation. Apply its technical conventions within the relevant TicketFlow phases:
+- During repository inspection and technical planning, identify the installed Angular/TypeScript versions and follow the existing architecture.
+- During test design and tests-first implementation, use the project's established test tooling and the guidance in `references/mocking-testing.md`.
+- During implementation, apply the Angular, TypeScript, state-management, and architecture rules below.
+- During validation, use the project's relevant scripts and `references/i18n-linting.md`.
+- During final review, check Angular-specific correctness and maintainability without replacing TicketFlow's final diff review.
 
 ## 2. Contextual References (Load When Relevant)
 

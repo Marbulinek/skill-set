@@ -1,0 +1,41 @@
+# Optional TicketFlow progress state.
+# Copy to docs/tickets/<ticket-id>/state.yaml only when persistent tracking is useful.
+# Status values: pending | in_progress | completed | skipped | blocked
+# Mark a phase completed only when there is concrete evidence.
+# Keep current_phase at the earliest phase that is neither completed nor skipped.
+
+id: "<ticket-id>"
+title: "<short ticket title>"
+type: feature # bug | feature | refactor | test-only | documentation | investigation
+status: in_progress
+current_phase: understand
+
+phases:
+  understand:
+    status: pending
+    evidence: ""
+  test_specification:
+    status: pending
+    evidence: ""
+  technical_approach:
+    status: pending
+    evidence: ""
+  tests_first:
+    status: pending
+    evidence: ""
+  implementation:
+    status: pending
+    evidence: ""
+  validation:
+    status: pending
+    evidence: ""
+  review:
+    status: pending
+    evidence: ""
+  close:
+    status: pending
+    evidence: ""
+
+blockers: []
+next_action: ""
+updated_at: ""

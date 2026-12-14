@@ -1,12 +1,15 @@
 {
   "name": "skillSet",
-  "version": "1.2.1",
-  "description": "Personal Angular engineering skills focused on readable, maintainable, production-quality code.",
+  "version": "1.3.0",
+  "description": "TicketFlow engineering workflow and focused skills for maintainable software development.",
   "author": {
     "name": "skillSet"
   },
   "repository": "https://github.com/Marbulinek/skill-set",
   "keywords": [
+    "ticketflow",
+    "test-first",
+    "specifications",
     "angular",
     "typescript",
     "code-quality",
