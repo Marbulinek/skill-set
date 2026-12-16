@@ -95,19 +95,21 @@ Prefer code that is immediately understandable.
 
 A developer should be able to understand the main execution flow without navigating through numerous helper methods.
 
-## 7. Method Formatting and Readability
+## 7. Code Formatting and Readability
 
-- Do not optimize code for the fewest possible lines.
-- Use meaningful blank lines to separate distinct logical steps inside methods.
-- Keep related statements together and separate unrelated operations visually.
+- Do not optimize code for the fewest possible lines. Readability and scanability take priority over compactness.
+- Use blank lines deliberately to make the structure of classes, functions, and methods immediately visible.
+- In classes, keep related properties together in logical groups (for example, injected dependencies, signals/computed values, form state, and other component state). Separate distinct groups with one blank line. Do not add a blank line between every property in the same group.
+- Separate class properties from methods with a blank line. Separate individual methods and standalone functions with a blank line, keeping related methods in a sensible order.
+- Inside methods and functions, use blank lines to separate distinct logical steps or phases (for example, preparing data, performing an operation, and handling its result). Keep statements that form one continuous operation together.
+- Do not add blank lines mechanically between every statement or split a short, cohesive block unnecessarily. Formatting should reveal the logic, not fragment it.
 - Prefer readable multi-line conditions, arguments, and expressions over compressed one-liners when they improve scanning.
 - Avoid putting multiple independent logical operations on a single line.
 - Structure methods so their execution flow can be understood quickly.
-- Do not add blank lines mechanically between every statement. Formatting must reflect logical structure.
 - Preserve the project's formatter and lint conventions; do not introduce formatting that conflicts with them.
 
 The goal is to make code easy to scan, understand, and review — not merely compact.
-
+ 
 ## 8. Control Cognitive Complexity
 
 Avoid unnecessarily increasing the mental effort required to understand the implementation.
