@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews code changes for correctness, unnecessary complexity, readability, maintainability, regressions, and adherence to project conventions. Use after implementation, before completing coding tasks, or when explicitly asked to review a diff or pull request.
+description: Reviews code changes for correctness, unnecessary complexity, readability, maintainability, regressions, and adherence to project conventions. Use for Standard and Full implementation work, when risk warrants an independent review, or when explicitly asked to review a diff or pull request.
 ---
 
 # Code Review

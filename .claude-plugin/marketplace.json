@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "skill-set",
-  "version": "1.3.0",
-  "description": "Ticket-first engineering workflow and engineering skills for maintainable software development.",
+  "version": "1.4.0",
+  "description": "Adaptive engineering workflow and specialist skills for maintainable software development.",
   "owner": {
     "name": "skillSet"
   },
@@ -10,10 +10,20 @@
     {
       "name": "skillSet",
       "source": "./",
-      "description": "TicketFlow orchestration, tests-first specifications, Angular engineering, code simplicity, code review and safe refactoring.",
-      "version": "1.3.0",
+      "description": "Adaptive TicketFlow orchestration with Angular engineering, code simplicity, code review, and safe refactoring skills.",
+      "version": "1.4.0",
       "category": "development",
-      "tags": ["ticketflow", "test-first", "specifications", "angular", "typescript", "code-quality", "code-review"]
+      "tags": [
+        "adaptive-workflow",
+        "ticketflow",
+        "lightweight",
+        "standard",
+        "full",
+        "angular",
+        "typescript",
+        "code-quality",
+        "code-review"
+      ]
     }
   ]
 }

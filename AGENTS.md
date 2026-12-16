@@ -1,57 +1,50 @@
-# TicketFlow – Personal Engineering Workflow
+# SkillSet – Adaptive Engineering Workflow
 
 These instructions apply across coding projects. The user's normal interaction is to describe a problem or desired outcome; do not require them to name skills or provide a workflow checklist.
 
-## TicketFlow orchestration
+## Workflow selection
 
-For implementation, debugging, feature, bug-fix, and refactoring requests, use `skillSet:ticketflow` as the workflow orchestrator.
+For engineering implementation, debugging, feature, bug-fix, and refactoring requests, use \`skillSet:ticketflow\` as the workflow orchestrator.
 
-Follow the lifecycle defined in `skills/ticketflow/SKILL.md`, adapting the amount of ceremony to the ticket. TicketFlow is the single source of truth for phase order and approval behavior; this file only ensures the workflow is selected automatically:
+Read \`skills/ticketflow/SKILL.md\` as the single source of truth for workflow selection, lifecycle, collaboration modes, and proportionality. First inspect enough of the repository to understand the task, then classify it as:
 
-1. **Understand:** inspect the repository, relevant implementation, callers, tests, project instructions, versions, and scripts. Establish expected behavior, scope, constraints, and acceptance criteria. Ask only when an ambiguity blocks safe progress.
-2. **Test specification:** define observable Given / When / Then scenarios, appropriate test levels, boundaries, and regression cases before production implementation.
-3. **Technical specification:** identify affected areas and the smallest suitable approach. Keep this lightweight for localized changes.
-4. **Tests first:** write/update focused tests and run them before production changes when practical. Confirm a meaningful red result where possible.
-5. **Implement:** load only relevant technology and quality skills; make the smallest correct change.
-6. **Validate:** run focused tests, then applicable broader tests, type checks, lint, and build. Record actual outcomes.
-7. **Review:** load `skillSet:code-review` and independently inspect the final diff. Fix actionable in-scope findings and rerun affected checks.
-8. **Close:** report what changed, acceptance criteria, checks actually run, review findings, and limitations.
+- **Lightweight:** isolated, clear, low-risk change. Keep analysis and verification focused; no ticket paperwork.
+- **Standard:** bounded feature or moderate change. Define concise scenarios and approach; formal documents only when useful.
+- **Full:** cross-cutting, ambiguous, architectural, contract, security, or data-risk work. Use explicit requirements, technical design, test strategy, and independent review.
 
-Do not skip the test-specification step just because implementation looks obvious. However, keep it brief for trivial work. Do not create unnecessary documents: persistent artifacts are for tickets where they add value, not mandatory paperwork.
+Start at the lowest safe level and reclassify if investigation changes the risk or scope. The workflow must never be larger than the problem.
 
-If new evidence invalidates a specification, update it before continuing. Do not silently drift from approved behavior or scope.
+## Automatic specialist skill selection
 
-## Automatic skill selection
+- Always load \`skillSet:ticketflow\` for engineering tickets.
+- Before writing or editing Angular/TypeScript code, load \`skillSet:angular-developer\`, including for small fixes. It provides technical conventions, not extra workflow phases or paperwork.
+- Use \`skillSet:code-simplicity\` to keep implementation and diffs readable, focused, and free of unnecessary complexity.
+- Load \`skillSet:safe-refactoring\` when the task is primarily behavior-preserving cleanup, extraction, renaming, or restructuring.
+- Load \`skillSet:code-review\` for Standard and Full implementation work, explicit review requests, or changes whose risk warrants an independent review. For Lightweight work, perform a concise diff self-check instead of a heavyweight review.
+- Load only skills relevant to the actual task. Specialist skills must not define a competing lifecycle or force unrelated checks.
 
-- Always load `skillSet:ticketflow` for engineering tickets.
-- For Angular/TypeScript implementation, load `skillSet:angular-developer` and `skillSet:code-simplicity`.
-- Load `skillSet:safe-refactoring` when the task is primarily behavior-preserving cleanup, extraction, renaming, or restructuring.
-- Load `skillSet:code-review` after implementation and before the final response.
-- Do not load every skill for every task. Select only those relevant to the actual change.
-- Load the namespaced plugin skill using the Skill tool when available. If plugin skills cannot be loaded in the current tool, follow the repository guidance where possible without pretending the skill was loaded.
+Use the namespaced plugin skill through the Skill tool when available. If plugin skills cannot be loaded in the current tool, follow repository guidance where possible without pretending the skill was loaded.
 
-Specialist skills must not define a competing lifecycle or reorder TicketFlow phases. They provide technical/domain rules that apply inside the relevant TicketFlow phase.
+## Requirement and quality rules
 
-Skills are guidance to apply, not commands to create unnecessary work. Existing project conventions and the user's explicit requirements take precedence over generic examples in a skill when they conflict.
+- Treat explicit requirements, approved specifications, and acceptance criteria as the source of truth.
+- Inspect existing architecture, callers, tests, versions, scripts, and project instructions before making assumptions.
+- Preserve existing behavior unless a change is requested.
+- Define how correctness will be checked before implementation. Prefer focused tests-first when meaningful and practical; do not manufacture tests for trivial copy, styling, or changes better verified directly.
+- Make the smallest correct change and avoid unrelated refactoring.
+- Keep specifications and persistent artifacts proportional. Never create ticket documents or state files merely to satisfy a process checklist.
+- Ask only when a genuine ambiguity blocks safe progress or a material decision requires user input.
+- Never claim tests, builds, lint, or reviews were performed unless they actually were.
+- If new evidence invalidates an earlier decision, update it before proceeding.
 
 ## Git ownership and attribution
 
-Git operations are owned by the user. The agent must not manage Git on the user's behalf.
+Git operations are owned by the user. Never automatically stage or unstage files, create commits, amend commits, push, pull, merge, rebase, cherry-pick, stash, reset, switch branches, create/delete branches or tags, or open/update/merge pull requests.
 
-- Never automatically stage or unstage files, create commits, amend commits, push, pull, merge, rebase, cherry-pick, stash, reset, switch/checkout branches, create/delete branches or tags, or open/update/merge pull requests.
-- Do not run commands or tools that change the Git index, refs, commit history, remotes, or branch state. Read-only inspection such as `git status`, `git diff`, and `git log` is allowed.
-- Do not add a `Co-authored-by:` trailer or any other agent co-author attribution to commit messages. Do not add automatic commit trailers or attribution metadata.
-- After implementation and validation, leave the working tree changes for the user. Summarize changed files and checks; the user decides what to stage, commit, and push.
-- This is a standing default, not an invitation to ask after every task. Only perform a specific Git operation if the user explicitly requests that exact operation as an exception in the current task. Even then, never add agent co-author attribution.
+Do not run commands or tools that mutate the Git index, refs, commit history, remotes, or branch state. Read-only inspection such as \`git status\`, \`git diff\`, and \`git log\` is allowed.
 
-## Requirement fidelity
-
-- Treat explicit requirements, approved specifications, and acceptance criteria as the source of truth.
-- Distinguish implementation defects from product/design decisions.
-- Do not invent expected behavior when requirements are ambiguous.
-- Preserve unrelated behavior and avoid unrelated refactoring.
-- Never claim a test, build, lint, or review was performed unless it actually was.
+Never add a \`Co-authored-by:\` trailer, any other agent co-author attribution, or automatic commit trailers. Leave changes unstaged and let the user manage Git. Only perform a specific Git operation when the user explicitly requests that exact operation as an exception in the current task. Even then, never add agent co-author attribution.
 
 ## Communication
 
-The user should be able to describe a problem in ordinary language and let the agent handle the relevant workflow. Do not ask the user to invoke skills manually or supply a checklist. Explain meaningful trade-offs and blockers concisely.
+The user should be able to describe a problem in ordinary language and let the agent choose the appropriate workflow and skills. Do not ask the user to invoke skills manually or supply a checklist. Explain meaningful trade-offs and blockers concisely.

@@ -1,178 +1,206 @@
 ---
 name: ticketflow
-description: "Orchestrates ticket-based software development from understanding and specifications through tests-first implementation, validation, and final review. Use for feature requests, bug fixes, refactors, and other scoped engineering tickets."
+description: "Adaptive, technology-independent engineering workflow. Classifies tasks as Lightweight, Standard, or Full and coordinates requirements, tests, implementation, validation, and review in proportion to risk and complexity."
 ---
 
 # TicketFlow
 
-Run a deliberate, evidence-based workflow for each engineering ticket. The goal is not more ceremony or documentation: it is to understand the requested behavior, define how correctness will be proven, then make the smallest correct change.
+TicketFlow is the technology-independent workflow orchestrator for engineering work. It decides **how to approach a task**, not how to write code in a particular language or framework.
 
-TicketFlow is the single source of truth for the engineering lifecycle across all languages, frameworks, and ticket types. No specialist skill, including Angular Developer, may define a competing or alternative lifecycle. Specialist skills define only their technical/domain conventions and are loaded by TicketFlow when relevant.
+Its purpose is to improve correctness without adding process overhead. The workflow must scale down for a one-line frontend fix and scale up for cross-cutting features. **Never make the process larger than the problem.**
+
+Specialist skills provide implementation knowledge:
+- Angular Developer defines Angular and TypeScript conventions.
+- Code Simplicity protects readability and keeps diffs focused.
+- Safe Refactoring protects existing behavior during structural changes.
+- Code Review independently evaluates meaningful changes.
+
+These skills do not define, duplicate, or reorder the TicketFlow lifecycle.
 
 ## Git ownership and attribution
 
-Git is managed by the user, not by the agent. Never automatically stage/unstage files, commit or amend, push/pull, merge/rebase, cherry-pick, stash, reset, switch/checkout branches, create/delete branches or tags, or create/update/merge pull requests. Do not run commands or tools that mutate the Git index, refs, history, remotes, or branch state. Read-only inspection (`git status`, `git diff`, `git log`) is allowed. Never add a `Co-authored-by:` trailer or other agent co-author attribution, nor automatic commit trailers. Leave all changes unstaged for the user to manage. Only perform a specific Git operation if the user explicitly requests that exact operation as an exception in the current task; even then, never add agent co-author attribution.
+Git is user-managed. Never automatically stage or unstage files, commit or amend, push or pull, merge or rebase, cherry-pick, stash, reset, switch branches, create or delete branches or tags, or create/update/merge pull requests. Do not run commands or tools that mutate the Git index, refs, history, remotes, or branch state. Read-only inspection (\`git status\`, \`git diff\`, \`git log\`) is allowed.
+
+Never add a \`Co-authored-by:\` trailer, agent co-author attribution, or automatic commit metadata. Leave changes unstaged. Only perform a specific Git operation when the user explicitly requests that exact operation in the current task. Even with permission, do not add agent co-author attribution.
 
 ## Operating principles
 
-- Treat the user's request, acceptance criteria, and approved decisions as the source of truth.
-- Inspect the repository before proposing a solution. Do not assume framework versions, architecture, test tooling, or existing behavior.
-- Tests are designed before implementation. Prefer a failing test that demonstrates the missing or incorrect behavior before changing production code.
-- Do not write tests that merely encode an unconfirmed assumption. Resolve meaningful ambiguity first.
-- Keep artifacts proportional to ticket complexity. A small, obvious fix does not need a collection of empty documents.
-- Do not create speculative architecture, broad plans, or unrelated cleanup.
-- Ask for approval only at meaningful decision points or when the user explicitly wants a review-before-implementation workflow. Do not turn every phase into a permission prompt.
-- If new evidence invalidates an earlier decision, update the relevant specification and explain why before proceeding.
-- Never claim a check passed unless it was actually run.
+1. Understand the actual behavior and user outcome before editing.
+2. Choose the lightest workflow that safely addresses the task.
+3. Define how correctness will be checked before implementation.
+4. Prefer tests-first when a meaningful automated test is practical; do not manufacture tests for untestable or trivial changes.
+5. Load only the specialist skills relevant to the changed technology and task.
+6. Make the smallest correct change that follows the project's existing conventions.
+7. Verify the result and inspect the final diff in proportion to risk.
+8. Never claim a test, build, lint, or review passed unless it actually ran.
+9. Keep documentation and persistent artifacts only when they add future value.
+10. Reassess the workflow if investigation reveals higher risk or wider scope.
 
-## Approval and execution modes
+## Adaptive workflow selection
+
+Classify every implementation task after an initial repository inspection. Select one level based on scope, uncertainty, and risk—not merely the number of files or lines.
+
+### Lightweight — focused, low-risk changes
+
+Typical examples:
+- A small frontend condition or display fix.
+- A CSS/SCSS adjustment with clear expected appearance.
+- A typo, translation, label, or copy correction.
+- A small isolated bug fix with an obvious cause.
+- A localized type correction or similarly constrained change.
+
+Use Lightweight only when behavior is clear, the change is localized, and there is no meaningful contract, data, security, or architectural risk.
+
+**Workflow:**
+1. Understand the expected behavior and inspect the relevant code and nearby conventions.
+2. State the intended result and a concise check for it. This can remain implicit in the working conversation when obvious.
+3. Check whether an existing test covers the behavior or whether a small regression test is worthwhile.
+4. Make the smallest change. Load applicable specialist skills (for example, Angular Developer and Code Simplicity for an Angular fix).
+5. Run the narrowest useful test or verification. For a purely visual/textual change, inspect the result or use an appropriate lightweight check.
+6. Quickly inspect the diff for correctness, scope, and accidental complexity.
+7. Report the change and the checks actually performed.
+
+**Do not** create ticket folders, state files, formal requirements documents, separate technical specifications, or exhaustive Given/When/Then matrices for a trivial change. Do not run the entire test suite or build automatically when a focused check is sufficient.
+
+### Standard — bounded feature work or moderate changes
+
+Typical examples:
+- A new behavior within an existing component or feature.
+- A change spanning a few related components or services.
+- A UI workflow change with several meaningful states.
+- A bug whose cause or regression surface is not immediately obvious.
+- A moderate refactor with a clear boundary.
+
+**Workflow:**
+1. Understand current and expected behavior, scope, constraints, and acceptance criteria.
+2. Define concise, observable test scenarios, including relevant negative or boundary cases.
+3. Describe the affected areas and the smallest suitable technical approach.
+4. Add or update focused tests first when practical; run them to establish a meaningful failing result where possible.
+5. Implement using relevant specialist skills.
+6. Run focused tests, then applicable type checks, lint, or broader tests.
+7. Review the final diff for requirement compliance, regressions, test quality, and unnecessary complexity.
+8. Summarize implementation, verification, findings, and limitations.
+
+Keep specifications in the conversation unless a persistent handoff, multi-session task, or team review makes files useful. A short plan is normally enough; do not create documents just to fill templates.
+
+### Full — complex, cross-cutting, or high-risk work
+
+Typical examples:
+- A new feature spanning frontend, backend, API, or persistence.
+- Changes to public contracts, data models, migrations, authorization, or security.
+- Architectural changes or a new subsystem.
+- Complex workflows with multiple actors, states, failure paths, or integrations.
+- Work with significant compatibility, data-integrity, or regression risk.
+- Ambiguous tasks where requirements must be resolved before implementation.
+
+**Workflow:**
+1. Inspect the relevant architecture, dependencies, contracts, and existing behavior.
+2. Establish requirements, scope, assumptions, constraints, and measurable acceptance criteria.
+3. Produce a functional specification and test specification with primary, negative, boundary, and regression scenarios.
+4. Produce a technical design covering affected areas, data/control flow, contracts, compatibility, risks, and alternatives where meaningful.
+5. Review the proposed scope and important decisions with the user according to the collaboration mode.
+6. Implement tests first and confirm meaningful Red results where practical.
+7. Implement in coherent, reviewable steps using relevant specialist skills.
+8. Run focused and broader validation appropriate to the affected system.
+9. Perform an independent review using the Code Review skill. Resolve actionable findings and rerun affected checks.
+10. Update useful project/ticket documentation and provide a traceable completion report.
+
+Use persistent artifacts when they materially help implementation, review, handoff, or resumption. Select only the documents needed; even Full does not mean generating every template mechanically.
+
+## How to choose the level
+
+Use these signals together:
+
+| Signal | Lightweight | Standard | Full |
+|---|---|---|---|
+| Scope | One localized concern | Several related areas | Cross-cutting / subsystem |
+| Requirements | Obvious and explicit | Some scenarios to clarify | Multiple stakeholders, states, or ambiguity |
+| Risk | Low and reversible | Moderate regression risk | High impact, data, security, contract, or compatibility risk |
+| Design | Existing pattern, no design choice | Small design decision | Architecture or contract decisions |
+| Tests | One focused check or existing coverage | Several targeted scenarios | Multi-level test strategy |
+
+Decision rules:
+- Start with the lowest level that safely covers the task.
+- Any meaningful security, authorization, data migration, persistence, public API/contract, or architectural risk normally raises the task to Full.
+- Multiple related UI states or components often warrant Standard, not automatically Full.
+- A large-looking diff is not itself proof of complexity; a tiny change to a critical contract can be high risk.
+- If the expected behavior is unclear, investigate first. Raise the level only if the uncertainty materially affects scope or risk.
+- If the task grows during implementation, stop and reclassify before continuing.
+- Explicit user instructions about process or desired depth take precedence unless unsafe or impossible.
+
+## Collaboration modes
 
 Use **Review checkpoints** by default. This is a collaboration mode, not a requirement to ask permission after every phase.
 
-- **Autonomous:** proceed through all phases without waiting for approval, except when a blocking ambiguity, material scope expansion, destructive action, or user-level decision requires input.
-- **Review checkpoints (default):** share the test specification and technical approach at meaningful decision points. Continue without a separate confirmation for routine, low-risk decisions. Pause when behavior, scope, public contracts, data migration, or architecture choices materially affect the outcome.
-- **Manual:** pause for explicit user approval before moving from specification into implementation, and at any later material scope/design change.
+- **Autonomous:** proceed without pausing except for blocking ambiguity, material scope changes, destructive actions, or decisions requiring the user's input.
+- **Review checkpoints (default):** surface meaningful requirements and design decisions. Continue through routine, low-risk steps without repeated approval. Pause when behavior, scope, public contracts, data migration, or architecture choices materially affect the outcome.
+- **Manual:** wait for explicit approval before implementation and after material design or scope changes.
 
-The user's explicit instruction overrides the default mode. If the user asks to implement directly or says not to pause, use that instruction unless a genuine blocker or safety concern remains. Never interpret a checkpoint as permission to expand scope.
+The user's explicit instruction overrides the default mode. Do not interpret a checkpoint as permission to expand scope.
 
-## Ticket lifecycle
+## Specialist skill selection
 
-### 1. Understand the ticket
+Load specialist skills based on the actual work, not as a fixed bundle:
 
-Before editing files:
+- **Angular Developer:** load before writing or editing Angular/TypeScript code. It defines Angular-specific conventions and contextual references.
+- **Code Simplicity:** use during implementation and self-review when code changes are made; it keeps the solution focused and maintainable.
+- **Safe Refactoring:** load when the primary task is behavior-preserving cleanup, extraction, renaming, or restructuring.
+- **Code Review:** load for Standard and Full implementation work, explicit review requests, or when the risk/size justifies an independent review. For Lightweight work, perform a proportionate diff self-check; do not turn a one-line fix into a formal review exercise.
 
-1. Restate the problem in observable terms.
-2. Identify expected behavior, current behavior (for bugs), scope, constraints, and acceptance criteria.
-3. Inspect relevant implementation, callers, models, tests, package scripts, and project instructions.
-4. Identify unknowns and risks. Ask one concise question only when an unknown blocks a safe decision.
-5. Classify the ticket: bug, feature, refactor, test-only, documentation, or investigation.
+Do not load every skill for every task. Specialist skills may recommend technical checks but must not introduce a competing lifecycle.
 
-**Output:** a concise ticket brief: problem, expected outcome, scope, acceptance criteria, assumptions, and open questions. For a tiny change, keep this in the working conversation rather than creating a file.
+## Test-first and verification policy
 
-### 2. Define the test specification (before implementation)
+Test intent is considered for every change, but the formality and test effort must be proportional.
 
-Translate acceptance criteria into observable test scenarios before writing production code.
+- Prefer a focused automated regression test when it meaningfully protects observable behavior.
+- For bug fixes, a test that reproduces the incorrect behavior before the fix is valuable when practical.
+- For new behavior, define expected outcomes before implementation.
+- For refactoring, characterize existing behavior rather than inventing new behavior.
+- For copy, styling, configuration, or other changes where an automated test would be brittle or disproportionate, use a suitable direct verification instead.
+- Do not add tests that merely duplicate existing coverage or assert implementation details.
+- Do not introduce a new test framework or testing architecture for one task.
+- A Red result is useful evidence, not a ritual. If it is impractical, explain briefly and use the best available verification.
+- Run the narrowest useful checks first. Broader checks should be driven by affected areas and risk.
+- Record exact commands and outcomes. Clearly identify checks not run and why.
 
-For each relevant scenario, define:
-- Given: starting state and relevant context.
-- When: action, input, or event.
-- Then: observable expected result.
-- Test level: unit, component, integration, API/contract, or end-to-end.
-- Important boundary and failure cases.
+## Ticket artifacts and progress
 
-Also identify what should remain unchanged when regression risk exists.
+Templates are tools, not mandatory deliverables:
 
-Inspect existing tests and conventions. Prefer the narrowest test level that proves the behavior. Reuse existing fixtures, mocks, and helpers. Do not introduce a new testing framework or test architecture for one ticket.
+- \`references/ticket-brief-template.md\` — problem, expected outcome, scope, acceptance criteria, assumptions, and open questions.
+- \`references/test-specification-template.md\` — Given / When / Then scenarios and verification levels.
+- \`references/technical-specification-template.md\` — affected areas and proposed approach.
+- \`references/validation-template.md\` — checks performed and their actual outcomes.
+- \`references/ticket-state-template.yaml\` — optional progress tracking for interrupted or resumable work.
 
-**Gate:** the expected behavior and test scenarios must be sufficiently clear to implement. If they are not, resolve the ambiguity before coding.
+Suggested location: \`docs/tickets/<ticket-id>/\`, unless the project has an established convention.
 
-### 3. Specify the technical approach
+Create artifacts only when they help:
+- Lightweight: normally none.
+- Standard: usually conversation notes; a persistent brief/spec only when handoff or resumption benefits.
+- Full: create the relevant specifications and progress/validation records when useful.
 
-Describe only the implementation decisions needed to deliver the ticket:
+State tracking is optional. Never create a state file for a trivial task or when conversation context and repository state are sufficient. A state file is a progress aid, not proof that a phase was completed. Verify evidence before resuming and continue from the earliest incomplete or unverified phase.
 
-- Relevant files, components, services, APIs, or data contracts.
-- Proposed behavior and state/data flow.
-- Reuse of existing project patterns.
-- Compatibility constraints and likely regression areas.
-- Any meaningful alternatives and why the selected approach is simpler.
+## Resuming interrupted work
 
-For small, localized changes, this can be a short plan. For larger or cross-cutting work, create a technical specification using the reference template.
+Before continuing an interrupted task:
+1. Inspect current working-tree changes and relevant Git state; do not assume previous work is complete.
+2. Read existing ticket artifacts and compare them with actual code and test results.
+3. Verify any phase marked completed against concrete evidence.
+4. Continue from the earliest incomplete or unverified phase.
+5. Reopen earlier decisions/phases if new evidence invalidates them.
 
-**Gate:** the approach must satisfy the acceptance criteria and test specification without unnecessary scope. If the implementation reveals a necessary design change, revise the specification rather than silently drifting.
+## Completion report
 
-### 4. Implement tests first
+Keep the report proportional:
+- **Lightweight:** concise summary and focused checks.
+- **Standard:** summary, acceptance criteria, tests/checks, review findings, and limitations.
+- **Full:** traceable summary of requirements, implementation, verification, review, artifacts, and known limitations.
 
-1. Add or update the tests described by the test specification.
-2. Run the focused tests before changing production code.
-3. Where practical, confirm that the new test fails for the expected reason (the red phase). A failure caused by broken setup or an unrelated environment issue does not prove the behavior.
-4. If a meaningful test cannot be written first (for example, an infrastructure limitation or a change whose behavior is not testable at that level), explain the reason and use the best available verification.
+Never claim checks or review activities that were not performed. Leave Git operations to the user unless they explicitly request a specific operation.
 
-Do not weaken assertions just to get a green result.
+## Final principle
 
-### 5. Implement the smallest correct change
-
-- Load relevant engineering skills (for example, Angular development and code simplicity for Angular/TypeScript).
-- Follow the approved technical approach and existing project conventions.
-- Make the smallest coherent production change.
-- Avoid unrelated refactoring and speculative abstractions.
-- Keep implementation and test changes aligned with the specification.
-- If new information changes scope or behavior, stop and update the relevant specification first.
-
-### 6. Validate
-
-1. Run the focused tests and confirm the intended behavior now passes (green).
-2. Run relevant broader tests, type checks, lint, and build where practical.
-3. Inspect failures; distinguish ticket regressions from pre-existing or environmental failures.
-4. Check acceptance criteria one by one.
-5. Record commands and actual outcomes. Clearly state anything not run and why.
-
-Do not treat a passing test suite as proof of requirements that are not covered by tests.
-
-### 7. Review the final diff
-
-Load and apply the code-review skill after implementation and validation.
-
-Review:
-- Requirement and specification compliance.
-- Correctness, edge cases, and regressions.
-- Test quality and missing scenarios.
-- Unrelated changes, complexity, duplication, and project convention violations.
-- Whether documentation/specifications match the final behavior.
-
-Fix actionable in-scope findings and rerun affected checks. Do not manufacture findings.
-
-### 8. Close the ticket
-
-Provide a concise completion report:
-- What changed and why.
-- Which acceptance criteria are satisfied.
-- Tests/checks run and their actual results.
-- Review findings or explicitly no actionable findings.
-- Known limitations, unverified areas, or follow-up work.
-
-Update or create persistent ticket artifacts only when useful. Leave Git operations to the user; report the final working-tree changes without staging or committing them.
-
-## Workflow state and resuming
-
-TicketFlow can be resumed from conversation context and the repository's current state. Before continuing an interrupted ticket:
-
-1. Inspect the current diff and relevant working-tree state; do not assume the previous agent completed its last action.
-2. Read the ticket artifacts, if present, and reconcile them with the actual code and test results.
-3. If a `state.yaml` exists, use it as a progress aid, not as proof that a phase was completed. Verify the evidence for the recorded status.
-4. Continue from the earliest incomplete or unverified phase. Do not repeat completed work unless verification shows it is stale or incorrect.
-5. Update the state after meaningful phase transitions. If work is interrupted, leave the state at the last verified phase and record the next action/blocker.
-
-State tracking is optional. Do not create a state file for trivial tasks or when conversation context is sufficient.
-
-### State model
-
-Use the template `references/ticket-state-template.yaml` when persistent tracking is useful. Allowed phase statuses are `pending`, `in_progress`, `completed`, `skipped`, and `blocked`.
-
-- `completed` requires concrete evidence (for example, an inspected spec, a test command/result, or a reviewed diff).
-- `skipped` requires a short reason explaining why the phase does not apply.
-- `blocked` requires the blocker and the information/action needed to proceed.
-- Only move forward when the current phase is completed or explicitly skipped. A blocked phase cannot be treated as completed.
-- If new evidence invalidates a completed phase, reopen it and any dependent phases.
-- `status` represents the current phase, not an overall percentage. Keep it aligned with the earliest phase that is not completed or skipped.
-
-## Workflow adaptations
-
-- **Bug:** establish current vs expected behavior; add a regression test that fails before the fix when practical.
-- **Feature:** define acceptance criteria and primary/negative/boundary scenarios before implementation.
-- **Refactor:** first characterize existing behavior; tests protect behavior rather than encode a new feature.
-- **Test-only:** focus on test intent, meaningful assertions, and avoiding production changes.
-- **Investigation:** do not modify production code unless asked; report evidence, likely cause, and unknowns.
-- **Trivial change:** preserve the order of thinking, but keep analysis and specifications lightweight. TicketFlow is not a requirement to create paperwork.
-
-## Artifact policy
-
-Use the templates in `references/` when a persistent artifact adds value. A practical location is `docs/tickets/<ticket-id>/` when the project has no established ticket-artifact convention. Never create this directory automatically for every small task.
-
-Suggested artifacts:
-- `ticket-brief.md`
-- `test-specification.md`
-- `technical-specification.md`
-- `validation.md`
-- `state.yaml` (optional progress/resume tracking)
-
-The implementation itself and the final diff remain the source of truth for what actually changed.
+**Use the minimum process that safely delivers the required quality.** TicketFlow should make everyday development faster and more reliable—not turn every small fix into a software project.
