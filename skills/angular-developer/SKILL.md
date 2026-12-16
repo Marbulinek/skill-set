@@ -1,6 +1,6 @@
 ---
 name: angular-developer
-description: "ALWAYS load this skill before writing or editing Angular code. Defines Angular architecture, coding style, Signals, API communication, error handling, mocking, and testing conventions for existing Angular projects. TicketFlow owns the engineering lifecycle."
+description: "ALWAYS load this skill before writing or editing Angular code. Defines Angular architecture, coding style, Signals, API communication, error handling, mocking, and testing conventions for existing Angular projects. TicketFlow owns the task workflow."
 paths:
   - "**/*.ts"
   - "**/*.html"
@@ -15,14 +15,19 @@ Follow these rules when developing inside an existing Angular application. Prefe
 
 ## 1. Relationship with TicketFlow
 
-TicketFlow is the single source of truth for the engineering lifecycle: understanding, specification, test design, technical approach, tests-first implementation, validation, review, and closure. This skill does not define a separate workflow or reorder those phases.
+TicketFlow is the single source of truth for **how the task is approached**: task understanding, adaptive level selection, requirements and test intent, technical approach, implementation, validation, review, and closure.
 
-Load this skill when a ticket involves Angular or TypeScript implementation. Apply its technical conventions within the relevant TicketFlow phases:
-- During repository inspection and technical planning, identify the installed Angular/TypeScript versions and follow the existing architecture.
-- During test design and tests-first implementation, use the project's established test tooling and the guidance in `references/mocking-testing.md`.
-- During implementation, apply the Angular, TypeScript, state-management, and architecture rules below.
-- During validation, use the project's relevant scripts and `references/i18n-linting.md`.
-- During final review, check Angular-specific correctness and maintainability without replacing TicketFlow's final diff review.
+This skill defines **how Angular and TypeScript code should be written**. It is not a second workflow and must not impose additional phases, documents, approvals, or test rituals.
+
+Load this skill before writing or editing Angular/TypeScript code, regardless of whether TicketFlow classifies the task as Lightweight, Standard, or Full. Apply only the relevant technical guidance:
+- During inspection and planning, identify installed Angular/TypeScript versions and follow the existing architecture.
+- During test design and implementation, use project tooling and `references/mocking-testing.md` when tests or MSW mocks are involved.
+- During implementation, apply relevant Angular, TypeScript, state-management, and architecture rules below.
+- When editing `.html` or `.scss`, read `references/templates-styling.md`.
+- When handling translations or running relevant lint/build checks, read `references/i18n-linting.md`.
+- During review, check Angular-specific correctness without replacing TicketFlow's proportionate final diff review.
+
+For a small fix, load and apply the relevant rules without expanding the task into a formal Angular workflow or creating documentation.
 
 ## 2. Contextual References (Load When Relevant)
 
@@ -41,7 +46,9 @@ Load this skill when a ticket involves Angular or TypeScript implementation. App
   - Put supporting declarations in the appropriate existing project location: `models/` for models and types, `helpers/` for feature-specific helper functions, and the project's established `types/` or `utils/` locations where appropriate.
   - Reuse an existing declaration when possible. Do not create a new file or folder automatically for every small type; follow the existing feature structure and naming conventions.
   - Trivial types genuinely local to one non-component file may stay local.
-- **Callback Parameter Types:** Explicitly annotate callback parameters when their types are not immediately clear from a complex expression or property initializer, such as a chained access to injected configuration. For destructured parameters, put the type annotation after the complete binding pattern: `map(({ id }: { id: number }) => id)`. Do not write `({ id: number })` expecting a type annotation; that syntax renames the `id` property to a local variable named `number`. Prefer an existing named model/type (e.g. `({ id }: Locale) => id`) over an inline object type when one is available. Avoid redundant annotations when the callback parameter type is already obvious.
+- **Callback Parameter Types:** Let TypeScript infer callback parameter types when the surrounding context makes them clear. Add an explicit parameter type when inference is missing, too broad, ambiguous, or when the annotation materially improves readability. Prefer an existing named model/type over an inline object type. For destructured parameters, put the annotation after the complete binding pattern: `map(({ id }: Locale) => id)`. Do not write `({ id: number })` expecting a type annotation; that syntax renames the `id` property to a local variable named `number`. For example, `users.filter((user: UserModel) => user.isActive)` is valid, but do not repeat `UserModel` when `users` is already clearly typed as `UserModel[]`.
+- **Explicit Return Types:** Declare return types on class methods and standalone functions by default, including private methods and asynchronous methods (e.g. `: UserModel[]`, `: void`, or `: Promise<UserModel[]>`). This makes the method's contract visible and catches unintended return-type changes. Do not force annotations on inline callbacks or simple expression lambdas when contextual typing is clear. If an inferred return type is genuinely complex and an explicit annotation would make the code harder to read, prefer a meaningful named type when that improves clarity; otherwise keep the inference rather than adding convoluted type expressions or assertions solely to satisfy this rule.
+- **Safe and Readable Typing:** Prefer correcting the source type, narrowing with a type guard, or converting/validating data at its boundary over using type assertions to silence errors. Do not use chained assertions such as `as unknown as UserModel` to force an incompatible value into a type. Use `as` only when the relationship is known and the assertion is narrowly scoped and justified.
 - **Existing Project Priority:** Respect established architecture, file naming, and conventions. When a rule here conflicts with a working project convention, preserve the project convention unless asked to migrate. Do not upgrade dependencies or refactor unrelated code.
 
 ## 4. Architecture & Project Structure
