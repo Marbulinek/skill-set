@@ -67,7 +67,3 @@ copilot plugin update skillSet
 ```bash
 copilot plugin uninstall skillSet
 ```
-
-## Repository
-
-[Marbulinek/skill-set](https://github.com/Marbulinek/skill-set)
