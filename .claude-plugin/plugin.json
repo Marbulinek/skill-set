@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "skillSet",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Adaptive engineering workflow and focused specialist skills for maintainable Angular and TypeScript development.",
   "author": {
     "name": "skillSet"

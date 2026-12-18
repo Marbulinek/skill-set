@@ -1,6 +1,8 @@
 # GitHub Copilot Instructions
 
-Use **TicketFlow** for engineering work. Read \`skills/ticketflow/SKILL.md\` as the single source of truth for adaptive workflow selection, lifecycle, approval checkpoints, and resuming work.
+Use **TicketFlow automatically for every software-engineering request**: implementation, bug fixes, debugging, refactoring, tests, code review, and technical investigation. The user should only need to describe the desired outcome; do not require a manual skill invocation or workflow checklist.
+
+Read \`skills/ticketflow/SKILL.md\` as the single source of truth for adaptive workflow selection, lifecycle, approval checkpoints, and resuming work. TicketFlow owns phase order; specialist skills provide implementation guidance within that workflow.
 
 First inspect the request and relevant repository context, then choose the lowest safe level:
 - **Lightweight:** isolated, clear, low-risk fix. Briefly understand expected behavior, make the smallest change, run a focused check, and inspect the diff. No ticket documents or formal test matrix.

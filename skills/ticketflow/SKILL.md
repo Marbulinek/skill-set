@@ -1,11 +1,19 @@
 ---
 name: ticketflow
-description: "Adaptive, technology-independent engineering workflow. Classifies tasks as Lightweight, Standard, or Full and coordinates requirements, tests, implementation, validation, and review in proportion to risk and complexity."
+description: "Use for every software-engineering task: feature work, bug fixes, debugging, refactoring, code changes, tests, code review, and technical investigations. Automatically orchestrates the Lightweight, Standard, or Full workflow, then selects relevant specialist skills. Keep process proportional to risk and complexity."
 ---
 
 # TicketFlow
 
 TicketFlow is the technology-independent workflow orchestrator for engineering work. It decides **how to approach a task**, not how to write code in a particular language or framework.
+
+## Activation and orchestration
+
+Use TicketFlow automatically for every software-engineering request, including implementation, bug fixing, debugging, refactoring, test work, code review, and technical investigation. The user should be able to describe the desired outcome in ordinary language; never require a manual skill invocation or a workflow checklist.
+
+At the start of an engineering task, inspect the relevant context and classify the work as Lightweight, Standard, or Full before choosing the workflow. TicketFlow owns the lifecycle and phase order. Load only the specialist skills needed for the task and apply their technical guidance within the selected workflow. Do not let a specialist skill replace, duplicate, or independently expand the orchestration process.
+
+Do not activate TicketFlow for unrelated non-engineering requests.
 
 Its purpose is to improve correctness without adding process overhead. The workflow must scale down for a one-line frontend fix and scale up for cross-cutting features. **Never make the process larger than the problem.**
 
