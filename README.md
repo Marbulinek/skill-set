@@ -16,7 +16,14 @@ TicketFlow selects the appropriate level automatically based on scope, uncertain
 
 ## Skills
 
-- **[TicketFlow](skills/ticketflow/SKILL.md)** — chooses the right-sized engineering workflow for a task.
+### Workflow orchestrator
+
+- **[TicketFlow](skills/ticketflow/SKILL.md)** — automatically classifies every engineering task, chooses the right-sized workflow, and coordinates the relevant specialist skills. It owns the process; it is not an implementation-specific skill.
+
+### Specialist skills
+
+These skills provide focused technical guidance and are selected by TicketFlow according to the task:
+
 - **[Angular Developer](skills/angular-developer/SKILL.md)** — Angular and TypeScript conventions.
 - **[Code Simplicity](skills/code-simplicity/SKILL.md)** — keeps implementations focused and maintainable.
 - **[Safe Refactoring](skills/safe-refactoring/SKILL.md)** — preserves existing behavior during structural changes.

@@ -4,7 +4,7 @@ These instructions apply across coding projects. The user's normal interaction i
 
 ## Workflow selection
 
-For engineering implementation, debugging, feature, bug-fix, and refactoring requests, use \`skillSet:ticketflow\` as the workflow orchestrator.
+For every software-engineering request—including implementation, debugging, feature work, bug fixes, refactoring, tests, code review, and technical investigation—automatically use \`skillSet:ticketflow\` as the workflow orchestrator. Do not wait for the user to name the skill or explicitly request a workflow. The user describes the outcome; the agent selects and runs the appropriate process.
 
 Read \`skills/ticketflow/SKILL.md\` as the single source of truth for workflow selection, lifecycle, collaboration modes, and proportionality. First inspect enough of the repository to understand the task, then classify it as:
 
@@ -16,7 +16,7 @@ Start at the lowest safe level and reclassify if investigation changes the risk 
 
 ## Automatic specialist skill selection
 
-- Always load \`skillSet:ticketflow\` for engineering tickets.
+- Always load \`skillSet:ticketflow\` first for software-engineering work, before selecting implementation or review steps. It owns task classification, lifecycle, and phase order.
 - Before writing or editing Angular/TypeScript code, load \`skillSet:angular-developer\`, including for small fixes. It provides technical conventions, not extra workflow phases or paperwork.
 - Use \`skillSet:code-simplicity\` to keep implementation and diffs readable, focused, and free of unnecessary complexity.
 - Load \`skillSet:safe-refactoring\` when the task is primarily behavior-preserving cleanup, extraction, renaming, or restructuring.
